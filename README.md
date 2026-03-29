@@ -223,8 +223,8 @@ contributes to increased atmospheric instability.
 - Trendlines in scatterplots visually support regression findings.
 
 ## Authors
-Marco A. Lapcevic (liaison)
-Daniel Badman
-Javier Sebastian Ramirez Chacon
+- Marco A. Lapcevic (liaison)
+- Daniel Badman
+- Javier Sebastian Ramirez Chacon
 ---
 
