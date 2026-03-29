@@ -222,7 +222,9 @@ contributes to increased atmospheric instability.
 - Analysis shows association, not causation.
 - Trendlines in scatterplots visually support regression findings.
 
-## Author
-Marco A. Lapcevic
-
+## Authors
+Marco A. Lapcevic (liaison)
+Daniel Badman
+Javier Sebastian Ramirez Chacon
 ---
+
