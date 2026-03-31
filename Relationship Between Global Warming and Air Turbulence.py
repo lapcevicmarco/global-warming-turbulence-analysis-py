@@ -1,6 +1,4 @@
-# =========================
-# 1. Import Libraries
-# =========================
+# 1. Import the necessary libraries
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -8,65 +6,46 @@ import matplotlib.pyplot as plt
 from scipy.stats import pearsonr
 from sklearn.linear_model import LinearRegression
 
-# ========================= 
-# 2. Load Data
-# =========================
+# 2. Load data
 co2 = pd.read_csv('CO2_Emission.csv')
 temp = pd.read_csv('Global_Surface_Temperature_Anomolies.csv')
 turb = pd.read_csv('global_warming_turbulence_data.csv')
 
-# =========================
-# CLEAN + STANDARDIZE COLUMNS
-# =========================
+## CLEAN and standardize columns
 co2.columns = co2.columns.str.lower().str.strip()
 temp.columns = temp.columns.str.lower().str.strip()
 turb.columns = turb.columns.str.lower().str.strip()
 
-# Fix incorrect column names
 temp = temp.rename(columns={'j-d': 'temp_anomaly'})
 turb = turb.rename(columns={
     'reported_turbulence_events': 'turbulence_index'
 })
 
-# =========================
-# 3. Inspect Data
-# =========================
+# 3. Inspect data
 print(co2.nunique())
 print(temp.nunique())
 print(turb.nunique())
 
-# =========================
-# 4. Standardize Column Names
-# =========================
+# 4. Standardize column names
 co2.columns = co2.columns.str.strip().str.lower()
 temp.columns = temp.columns.str.strip().str.lower()
 turb.columns = turb.columns.str.strip().str.lower()
 
-# =========================
-# 5. Merge Datasets
-# =========================
+# 5. Merge datasets
 
-# =========================
-# FIX CO2 DATA (AGGREGATE)
-# =========================
+## CO2 data (aggregation)
 co2_global = co2.groupby('year')['co2'].mean().reset_index()
 
-# =========================
-# MERGE DATA CORRECTLY
-# =========================
+## Merging data
 df = co2_global.merge(temp[['year', 'temp_anomaly']], on='year') \
                .merge(turb[['year', 'turbulence_index']], on='year')
 
 print(df.nunique())
 
-# =========================
-# 6. Handle Missing Values
-# =========================
+# 6. Handle missing values
 df = df.dropna()
 
-# =========================
-# 7. Exploratory Analysis
-# =========================
+# 7. Exploratory analysis
 plt.figure()
 plt.plot(df['year'], df['co2'])
 plt.title("CO2 Over Time")
@@ -88,22 +67,18 @@ plt.xlabel("Year")
 plt.ylabel("Turbulence Index")
 plt.show()
 
-# =========================
-# 8. Correlation Analysis
-# =========================
+# 8. Correlation analysis
 corr_matrix = df[['co2', 'temp_anomaly', 'turbulence_index']].corr()
 print("\nCorrelation Matrix:\n", corr_matrix)
 
-# Individual correlations
+## Individual correlations
 corr_temp_turb, p_val1 = pearsonr(df['temp_anomaly'], df['turbulence_index'])
 corr_co2_turb, p_val2 = pearsonr(df['co2'], df['turbulence_index'])
 
 print(f"\nTemp. vs Turbulence: r={corr_temp_turb:.3f}, p={p_val1:.5f}")
 print(f"CO2 vs Turbulence: r={corr_co2_turb:.3f}, p={p_val2:.5f}")
 
-# =========================
-# 9. Regression Analysis
-# =========================
+# 9. Regression analysis
 X = df[['co2', 'temp_anomaly']]
 y = df['turbulence_index']
 
@@ -115,9 +90,7 @@ print(f"CO2 Coefficient: {model.coef_[0]}")
 print(f"Temperature Coefficient: {model.coef_[1]}")
 print(f"Intercept: {model.intercept_}")
 
-# =========================
-# 10. Predictions vs Actual
-# =========================
+# 10. Predictions versus actual
 y_pred = model.predict(X)
 
 plt.figure()
@@ -128,12 +101,11 @@ plt.ylabel("Predicted Turbulence")
 plt.title("Actual vs Predicted Turbulence")
 plt.show()
 
-# =========================
-# 11. Trend Relationship Plots
-# =========================
+# 11. Trend relationship plots
 plt.figure()
 plt.scatter(df['temp_anomaly'], df['turbulence_index'])
-# Fit linear trend
+
+## Fit linear trend
 m, b = np.polyfit(df['temp_anomaly'], df['turbulence_index'], 1)
 plt.plot(df['temp_anomaly'], m*df['temp_anomaly'] + b, color='red')
 plt.xlabel("Temperature Anomaly")
@@ -143,7 +115,8 @@ plt.show()
 
 plt.figure()
 plt.scatter(df['co2'], df['turbulence_index'])
-# Fit linear trend
+
+## Fit linear trend
 m, b = np.polyfit(df['co2'], df['turbulence_index'], 1)
 plt.plot(df['co2'], m*df['co2'] + b, color='red')
 plt.xlabel("CO2 Levels")
