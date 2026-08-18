@@ -31,7 +31,7 @@ Three datasets are used:
 - Contains yearly turbulence metrics.  
 - Key column: 'reported_turbulence_events' (renamed to 'turbulence_index')  
 
-**Note:** All CSV files should be in the 'datasets' folder.
+**Note:** All .CSV files should be in the 'datasets' folder.
 
 ---
 
@@ -57,7 +57,7 @@ pip install pandas numpy matplotlib scipy scikit-learn
 ```
 
 ## How to Run
-- Make sure all CSV files are in the 'datasets' folder.
+- Make sure all .CSV files are in the 'datasets' folder.
 - Update file paths in the script if necessary.
 - Run the Python script:
 
